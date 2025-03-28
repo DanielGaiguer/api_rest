@@ -19,7 +19,7 @@ import fotoRoutes from './routes/fotoRoutes';
 const whiteList = [
   'http://192.168.1.31:82',
   'http://localhost:3002',
-  'https://pt.wikipedia.org'
+  'hhttps://www.google.com.br/'
 ];
 
 const corsOptions = {
