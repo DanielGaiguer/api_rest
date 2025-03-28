@@ -19,7 +19,6 @@ var _fotoRoutes = require('./routes/fotoRoutes'); var _fotoRoutes2 = _interopReq
 const whiteList = [
   'http://192.168.1.31:82',
   'http://localhost:3002',
-  'https://www.google.com.br/'
 ];
 
 const corsOptions = {
