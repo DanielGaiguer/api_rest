@@ -18,7 +18,10 @@ import fotoRoutes from './routes/fotoRoutes';
 
 const whiteList = [
   'http://192.168.1.31:82',
-  'http://localhost:3002'
+  'http://localhost:3002',
+  'http://localhost:3001',
+  'http://localhost:3000',
+  'http://192.168.1.31:81',
 ];
 
 const corsOptions = {
