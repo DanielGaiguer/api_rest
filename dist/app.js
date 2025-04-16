@@ -42,7 +42,7 @@ class App {
   }
 
   middlewares() {
-    this.app.use(_cors2.default.call(void 0, /*corsOptions*/));
+    this.app.use(_cors2.default.call(void 0, corsOptions));
     //this.app.use(helmet());
     this.app.use(_express2.default.urlencoded({ extended: true }));
     this.app.use(_express2.default.json());
