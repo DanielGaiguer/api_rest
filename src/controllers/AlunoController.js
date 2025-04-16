@@ -5,11 +5,11 @@ class AlunoController {
   async index(req, res) {
     const alunos = await Aluno.findAll({
       attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-      order: [['id', 'DESC'], [Foto, 'id', 'DESC']],
-      include: {
+      //order: [['id', 'DESC'], [Foto, 'id', 'DESC']],
+      /*include: {
         model: Foto,
         attributes: ['url', 'filename'],
-      },
+      },*/
     });
     res.json(alunos);
   }
@@ -40,7 +40,7 @@ class AlunoController {
 
       const aluno = await Aluno.findByPk(id, {
         attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-        order: [['id', 'DESC'], /*[Foto, 'id', 'DESC']*/],
+        order: [['id', 'DESC'], [Foto, 'id', 'DESC']],
         include: {
           model: Foto,
           attributes: ['url', 'filename'],
