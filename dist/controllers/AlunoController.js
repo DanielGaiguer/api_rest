@@ -3,16 +3,17 @@ var _Foto = require('../models/Foto'); var _Foto2 = _interopRequireDefault(_Foto
 
 class AlunoController {
   async index(req, res) {
-    const alunos = await _Aluno2.default.findAll({
-      attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-      //order: [['id', 'DESC'], [Foto, 'id', 'DESC']],
-      /*include: {
-        model: Foto,
-        attributes: ['url', 'filename'],
-      },*/
-    });
-    res.json(alunos);
+    try {
+      console.log('Buscando alunos SEM filtros...');
+      const alunos = await _Aluno2.default.findAll(); // <- aqui sem attributes, include, order
+      console.log('Alunos encontrados:', alunos);
+      res.json(alunos);
+    } catch (e) {
+      console.error('Erro interno na rota /alunos:', e);
+      res.status(500).json({ error: 'Erro interno no servidor' });
+    }
   }
+
 
 
   async store(req, res) {
@@ -40,7 +41,7 @@ class AlunoController {
 
       const aluno = await _Aluno2.default.findByPk(id, {
         attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-        order: [['id', 'DESC'], [_Foto2.default, 'id', 'DESC']],
+        order: [['id', 'DESC'], /* [Foto, 'id', 'DESC']*/],
         include: {
           model: _Foto2.default,
           attributes: ['url', 'filename'],
