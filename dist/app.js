@@ -29,7 +29,7 @@ const corsOptions = {
     if(whiteList.indexOf(origin) !== -1 || !origin){
       callback(null, true);
     }else{
-      callback(new Error('Not aloowed by CORS'))
+      callback(new Error('Not alowed by CORS'))
     }
   }
 };
@@ -42,7 +42,7 @@ class App {
   }
 
   middlewares() {
-    this.app.use(_cors2.default.call(void 0, corsOptions));
+    this.app.use(_cors2.default.call(void 0, /*corsOptions*/));
     //this.app.use(helmet());
     this.app.use(_express2.default.urlencoded({ extended: true }));
     this.app.use(_express2.default.json());
