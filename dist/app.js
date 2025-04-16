@@ -1,10 +1,6 @@
 "use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _path = require('path');
 
-require('./database/index');
-
-var _dotenv = require('dotenv'); var _dotenv2 = _interopRequireDefault(_dotenv);
-
-_dotenv2.default.config();
+require('./database');
 
 var _express = require('express'); var _express2 = _interopRequireDefault(_express);
 var _cors = require('cors'); var _cors2 = _interopRequireDefault(_cors);
@@ -22,15 +18,14 @@ const whiteList = [
   'http://localhost:3001',
   'http://localhost:3000',
   'http://192.168.1.31:81',
-  '*'
 ];
 
 const corsOptions = {
-  origin: function(origin, callback){
-    if(whiteList.indexOf(origin) !== -1 || !origin){
+  origin: function (origin, callback) {
+    if(whiteList.indexOf(origin) !== -1 || !origin) {
       callback(null, true);
-    }else{
-      callback(new Error(`Not alowed by CORS: ${origin}`))
+    } else {
+      callback(new Error('Not allowed by CORS'));
     }
   }
 };
@@ -48,19 +43,14 @@ class App {
     this.app.use(_express2.default.urlencoded({ extended: true }));
     this.app.use(_express2.default.json());
     this.app.use('/images/', _express2.default.static(_path.resolve.call(void 0, __dirname, '..', 'uploads', 'images')));
-    this.app.use((req, res, next) => {
-      res.header('Access-Control-Allow-Origin', '*'); // update to match the domain you will make the request from
-      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-      next();
-    });
   }
 
   routes() {
     this.app.use('/', _homeRoutes2.default);
-    this.app.use('/users', _userRoutes2.default);
-    this.app.use('/tokens', _tokenRoutes2.default);
-    this.app.use('/alunos', _alunoRoutes2.default);
-    this.app.use('/fotos', _fotoRoutes2.default);
+    this.app.use('/users/', _userRoutes2.default);
+    this.app.use('/tokens/', _tokenRoutes2.default);
+    this.app.use('/alunos/', _alunoRoutes2.default);
+    this.app.use('/fotos/', _fotoRoutes2.default);
   }
 }
 

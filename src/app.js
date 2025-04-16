@@ -1,10 +1,6 @@
 import { resolve } from 'path';
 
-import './database/index';
-
-import dotenv from 'dotenv';
-
-dotenv.config();
+import './database';
 
 import express from 'express';
 import cors from 'cors';
@@ -22,15 +18,14 @@ const whiteList = [
   'http://localhost:3001',
   'http://localhost:3000',
   'http://192.168.1.31:81',
-  '*'
 ];
 
 const corsOptions = {
-  origin: function(origin, callback){
-    if(whiteList.indexOf(origin) !== -1 || !origin){
+  origin: function (origin, callback) {
+    if(whiteList.indexOf(origin) !== -1 || !origin) {
       callback(null, true);
-    }else{
-      callback(new Error(`Not alowed by CORS: ${origin}`))
+    } else {
+      callback(new Error('Not allowed by CORS'));
     }
   }
 };
@@ -48,19 +43,14 @@ class App {
     this.app.use(express.urlencoded({ extended: true }));
     this.app.use(express.json());
     this.app.use('/images/', express.static(resolve(__dirname, '..', 'uploads', 'images')));
-    this.app.use((req, res, next) => {
-      res.header('Access-Control-Allow-Origin', '*'); // update to match the domain you will make the request from
-      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-      next();
-    });
   }
 
   routes() {
     this.app.use('/', homeRoutes);
-    this.app.use('/users', userRoutes);
-    this.app.use('/tokens', tokenRoutes);
-    this.app.use('/alunos', alunoRoutes);
-    this.app.use('/fotos', fotoRoutes);
+    this.app.use('/users/', userRoutes);
+    this.app.use('/tokens/', tokenRoutes);
+    this.app.use('/alunos/', alunoRoutes);
+    this.app.use('/fotos/', fotoRoutes);
   }
 }
 
