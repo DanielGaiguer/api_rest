@@ -40,7 +40,7 @@ class AlunoController {
 
       const aluno = await _Aluno2.default.findByPk(id, {
         attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-        order: [['id', 'DESC'], [_Foto2.default, 'id', 'DESC']],
+        order: [['id', 'DESC'], /*[Foto, 'id', 'DESC']*/],
         include: {
           model: _Foto2.default,
           attributes: ['url', 'filename'],
