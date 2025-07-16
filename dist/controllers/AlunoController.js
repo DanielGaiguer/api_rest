@@ -3,82 +3,77 @@ var _Foto = require('../models/Foto'); var _Foto2 = _interopRequireDefault(_Foto
 
 class AlunoController {
   async index(req, res) {
-    try {
-      console.log('Buscando alunos SEM filtros...');
-      const alunos = await _Aluno2.default.findAll(); // <- aqui sem attributes, include, order
-      console.log('Alunos encontrados:', alunos);
-      res.json(alunos);
-    } catch (e) {
-      console.error('Erro interno na rota /alunos:', e);
-      res.status(500).json({ error: 'Erro interno no servidor' });
-    }
+    const alunos = await _Aluno2.default.findAll({
+      attributes: ['id', 'nome', 'sobrenome', 'email', 'idade', 'peso', 'altura'],
+      order: [['id', 'DESC'], [_Foto2.default, 'id', 'DESC']],
+      include: {
+        model: _Foto2.default,
+        attributes: ['url', 'filename'],
+      },
+    });
+    res.json(alunos);
   }
 
-
-
   async store(req, res) {
-    try{
+    try {
       const aluno = await _Aluno2.default.create(req.body);
 
       return res.json(aluno);
-    }catch(e){
+    } catch (e) {
       return res.status(400).json({
         errors: e.errors.map((err) => err.message),
       });
     }
   }
 
-
   async show(req, res) {
-    try{
-      const { id }= req.params;
+    try {
+      const { id } = req.params;
 
-      if(!id){
+      if (!id) {
         return res.status(400).json({
-          errors: ['Missing ID'],
+          errors: ['Faltando ID'],
         });
       }
 
       const aluno = await _Aluno2.default.findByPk(id, {
-        attributes: ['id', 'nome', 'sobrenome','email', 'idade', 'peso', 'altura'],
-        order: [['id', 'DESC'], /* [Foto, 'id', 'DESC']*/],
+        attributes: ['id', 'nome', 'sobrenome', 'email', 'idade', 'peso', 'altura'],
+        order: [['id', 'DESC'], [_Foto2.default, 'id', 'DESC']],
         include: {
           model: _Foto2.default,
           attributes: ['url', 'filename'],
         },
       });
 
-      if(!aluno){
+      if (!aluno) {
         return res.status(400).json({
-          errors: ['Missing Aluno'],
+          errors: ['Aluno não existe'],
         });
       }
 
       return res.json(aluno);
-    }catch(e){
+    } catch (e) {
       return res.status(400).json({
         errors: e.errors.map((err) => err.message),
       });
     }
-
   }
 
-
   async delete(req, res) {
-    try{
-      const { id }= req.params;
+    try {
+      const { id } = req.params;
 
-      if(!id){
+      if (!id) {
         return res.status(400).json({
-          errors: ['Missing ID'],
+          errors: ['Faltando ID'],
         });
       }
 
       const aluno = await _Aluno2.default.findByPk(id);
 
-      if(!aluno){
+      if (!aluno) {
         return res.status(400).json({
-          errors: ['Missing Aluno'],
+          errors: ['Aluno não existe'],
         });
       }
 
@@ -86,42 +81,39 @@ class AlunoController {
       return res.json({
         apagado: true,
       });
-    }catch(e){
+    } catch (e) {
       return res.status(400).json({
         errors: e.errors.map((err) => err.message),
       });
     }
   }
 
-
   async update(req, res) {
-    try{
-      const { id }= req.params;
+    try {
+      const { id } = req.params;
 
-      if(!id){
+      if (!id) {
         return res.status(400).json({
-          errors: ['Missing ID'],
+          errors: ['Faltando ID'],
         });
       }
 
       const aluno = await _Aluno2.default.findByPk(id);
 
-      if(!aluno){
+      if (!aluno) {
         return res.status(400).json({
-          errors: ['Missing Aluno'],
+          errors: ['Aluno não existe'],
         });
       }
 
       const alunoAtualizado = await aluno.update(req.body);
-
       return res.json(alunoAtualizado);
-    }catch(e){
+    } catch (e) {
       return res.status(400).json({
         errors: e.errors.map((err) => err.message),
       });
     }
   }
-
 }
 
 exports. default = new AlunoController();
