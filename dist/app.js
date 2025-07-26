@@ -19,6 +19,7 @@ const whiteList = [
   'http://localhost:3001',
   'http://localhost:3000',
   'http://192.168.1.31:81',
+  'http://192.168.1.31',
 ];
 
 const corsOptions = {
